@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
 </head>
+<style>
+  .list:first-child{
+    display: none;
+    text-decoration: none;
+  }
+</style>
 <body>
   <label title="teste">
     <h1>Lista</h1>
@@ -13,8 +19,8 @@
   
   
   <button id="add-btn" onclick="addTask()">Adicionar</button>
-  <button id="add-btn" onclick="removeTask()">Remover</button>
-  <ul id="list">
+  <button id="remove-btn" onclick="removeTask()">Remover</button>
+  <ul class="list" id="list">
   </ul>
 </body>
 <script src="./index.js"></script>

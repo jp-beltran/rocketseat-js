@@ -1,18 +1,21 @@
 const addBtn = document.querySelector("#add-btn");
-const addInput = document.querySelector("#addInput");
+const removeBtn = document.querySelector("#reove-btn");
 const list = document.querySelector("#list");
+const addInput = document.querySelector("#addInput");
+let inputValue = "";
+
+addInput.addEventListener("input", (e) => {
+  inputValue = e.target.value;
+});
 
 const addTask = () => {
   const newItem = document.createElement("li");
-  newItem.textContent = addInput.value;
-  list.appendChild(newItem);
-  addInput.value = "";
+  newItem.textContent = inputValue;
+  list.append(newItem);
 };
 
 const removeTask = () => {
-  const lastItem = list.lastElementChild;
-
-  if (!lastItem) return;
-
-  lastItem.remove();
+  if (list.firstElementChild != null || undefined) {
+    list.firstElementChild.remove();
+  }
 };
